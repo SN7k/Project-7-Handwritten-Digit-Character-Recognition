@@ -1,0 +1,15 @@
+# Virtual environment
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Raw downloaded datasets & temporary archives
+data/raw/
+*.zip
+.ipynb_checkpoints/

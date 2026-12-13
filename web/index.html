@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Document Scan</title>
+  <link rel="stylesheet" href="/assets/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="top-header">
+      <div class="header-spacer" aria-hidden="true"></div>
+
+      <nav id="main-nav" class="main-nav" aria-label="Primary Modes">
+        <span id="nav-glider" class="liquid-glider" aria-hidden="true"></span>
+        <button class="nav-pill active" data-tab="document">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+            <path d="M14 3H7C5.9 3 5 3.9 5 5V19C5 20.1 5.9 21 7 21H17C18.1 21 19 20.1 19 19V8L14 3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M14 3V8H19M9 13H15M9 17H13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          Document Scan
+        </button>
+        <button class="nav-pill" data-tab="text">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+            <path d="M4 8V5.5C4 4.67 4.67 4 5.5 4H8M16 4H18.5C19.33 4 20 4.67 20 5.5V8M20 16V18.5C20 19.33 19.33 20 18.5 20H16M8 20H5.5C4.67 20 4 19.33 4 18.5V16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M9 15.5L12 8.5L15 15.5M10 13.3H14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Text Recognition
+        </button>
+        <button class="nav-pill" data-tab="metrics">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+            <path d="M5 20V14M12 20V6M19 20V10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          Dataset &amp; Metrics
+        </button>
+      </nav>
+
+      <button id="btn-open-settings" class="gear-btn" title="Scanner Settings" aria-label="Scanner Settings">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none">
+          <path d="M12 15.2A3.2 3.2 0 1 0 12 8.8a3.2 3.2 0 0 0 0 6.4Z" stroke="currentColor" stroke-width="1.8"/>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1.08-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1.08 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c0 .66.39 1.26 1 1.51H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </header>
+
+    <!-- Hidden file input supporting single & bulk uploads -->
+    <input type="file" id="file-input" accept="image/png,image/jpeg,image/jpg" multiple hidden />
+
+    <!-- Initial Launch Gate: Minimal Two Clean Buttons + Bottom Sample Wave -->
+    <section id="launch-gate" class="launch-gate tab-animate">
+      <div id="gate-drop-zone" class="gate-hero">
+        <div class="gate-buttons-row">
+          <button id="btn-gate-scan" class="gate-circle-btn primary">
+            <span class="gate-btn-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+                <path d="M4 8V5.5C4 4.67 4.67 4 5.5 4H8M16 4H18.5C19.33 4 20 4.67 20 5.5V8M20 16V18.5C20 19.33 19.33 20 18.5 20H16M8 20H5.5C4.67 20 4 19.33 4 18.5V16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <path d="M7 12H17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span class="gate-btn-label">Scan</span>
+          </button>
+
+          <button id="btn-gate-upload" class="gate-circle-btn glass">
+            <span class="gate-btn-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+                <path d="M12 16V4M12 4L7.5 8.5M12 4L16.5 8.5M4 17V18.5C4 19.6 4.9 20.5 6 20.5H18C19.1 20.5 20 19.6 20 18.5V17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <span class="gate-btn-label">Upload</span>
+          </button>
+        </div>
+
+        <div id="gate-loader" class="gate-loader hidden">
+          <div class="spinner"></div>
+          <span id="gate-loader-text">Scanning...</span>
+        </div>
+      </div>
+
+      <div class="gate-wave-wrap">
+        <svg class="gate-wave-svg" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0,48 C280,108 540,4 860,52 C1120,90 1280,32 1440,56 L1440,160 L0,160 Z" fill="url(#waveGrad)" />
+          <defs>
+            <linearGradient id="waveGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="rgba(116, 77, 255, 0.14)" />
+              <stop offset="100%" stop-color="rgba(56, 189, 248, 0.14)" />
+            </linearGradient>
+          </defs>
+        </svg>
+        <div id="gate-samples-row" class="gate-samples-content">
+          <span class="gate-try-label">Or try one of these:</span>
+          <div id="gate-sample-chips" class="gate-sample-chips">
+            <button class="sample-orb" data-sample="sample_clean">
+              <span class="orb-circle">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                  <path d="M14 3H7C5.9 3 5 3.9 5 5V19C5 20.1 5.9 21 7 21H17C18.1 21 19 20.1 19 19V8L14 3Z" stroke="currentColor" stroke-width="1.8"/>
+                  <path d="M9 12H15M9 16H13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <span class="orb-name">Clean</span>
+            </button>
+            <button class="sample-orb" data-sample="sample_tilted_shadow">
+              <span class="orb-circle">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                  <rect x="6" y="4" width="12" height="16" rx="2" transform="rotate(-7 12 12)" stroke="currentColor" stroke-width="1.8"/>
+                </svg>
+              </span>
+              <span class="orb-name">Tilted</span>
+            </button>
+            <button class="sample-orb" data-sample="sample_noisy_scan">
+              <span class="orb-circle">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                  <path d="M12 3L13.8 8.2L19 10L13.8 11.8L12 17L10.2 11.8L5 10L10.2 8.2L12 3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <span class="orb-name">Noisy</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bulk Batch Bar (Shown when multiple files are loaded) -->
+    <div id="batch-bar" class="batch-bar hidden">
+      <div class="batch-left">
+        <span id="batch-count-pill" class="status-chip">Batch · 0 files</span>
+        <div id="batch-pills" class="batch-pills"></div>
+      </div>
+      <div class="batch-right">
+        <button id="btn-batch-prev" class="icon-btn standalone" title="Previous Document" aria-label="Previous">‹</button>
+        <button id="btn-batch-next" class="icon-btn standalone" title="Next Document" aria-label="Next">›</button>
+      </div>
+    </div>
+
+    <!-- Main Scan Workspace (Shown after Scan or Upload) -->
+    <main id="workspace-scan" class="scan-grid hidden">
+      <!-- Left Card: Image Preview & Pipeline Stages -->
+      <section class="surface-card preview-card">
+        <div id="stage-bar" class="stage-bar" role="tablist" aria-label="Processing Stage">
+          <span id="stage-glider" class="liquid-glider stage-glider" aria-hidden="true"></span>
+          <button class="stage-pill" data-stage="original">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+              <path d="M14 3H7C5.9 3 5 3.9 5 5V19C5 20.1 5.9 21 7 21H17C18.1 21 19 20.1 19 19V8L14 3Z" stroke="currentColor" stroke-width="1.8"/>
+              <path d="M9 13H15M9 17H13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+            Original
+          </button>
+          <button class="stage-pill" data-stage="grayscale">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/>
+              <path d="M12 3A9 9 0 0 1 12 21V3Z" fill="currentColor"/>
+            </svg>
+            Grayscale
+          </button>
+          <button class="stage-pill" data-stage="denoised">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+              <path d="M12 3L13.8 8.2L19 10L13.8 11.8L12 17L10.2 11.8L5 10L10.2 8.2L12 3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+              <path d="M19 16L19.8 18.2L22 19L19.8 19.8L19 22L18.2 19.8L16 19L18.2 18.2L19 16Z" fill="currentColor"/>
+            </svg>
+            Denoised
+          </button>
+          <button class="stage-pill" data-stage="binarized">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/>
+              <path d="M12 3V21M12 8L18 14M12 13L16 17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+            Binarized
+          </button>
+          <button class="stage-pill active" data-stage="segmented">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+              <rect x="4" y="4" width="6.5" height="6.5" rx="1.5" stroke="currentColor" stroke-width="1.8"/>
+              <rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5" stroke="currentColor" stroke-width="1.8"/>
+              <rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5" stroke="currentColor" stroke-width="1.8"/>
+              <rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5" stroke="currentColor" stroke-width="1.8"/>
+            </svg>
+            Segmented
+          </button>
+        </div>
+
+        <div id="drop-zone" class="preview-stage-frame">
+          <div id="preview-empty" class="preview-empty hidden">
+            <p class="empty-title">Drop a scanned image here or click Upload Image</p>
+            <p class="empty-sub">Supports PNG / JPG handwritten forms, separated digits, and block letters</p>
+          </div>
+          <div id="preview-viewport" class="preview-viewport">
+            <img id="preview-image" src="" alt="Document preview" draggable="false" />
+          </div>
+          <div id="scan-loader" class="scan-loader hidden">
+            <div class="spinner"></div>
+            <span>Processing scan...</span>
+          </div>
+        </div>
+
+        <div class="preview-toolbar">
+          <div class="tool-left">
+            <div class="zoom-group">
+              <button id="btn-zoom-in" class="icon-btn" title="Zoom In" aria-label="Zoom In">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                  <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8"/>
+                  <path d="M20 20L16.2 16.2M11 8V14M8 11H14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+              </button>
+              <button id="btn-zoom-out" class="icon-btn" title="Zoom Out" aria-label="Zoom Out">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                  <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8"/>
+                  <path d="M20 20L16.2 16.2M8 11H14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+              </button>
+              <button id="btn-zoom-fit" class="icon-btn" title="Reset Fit" aria-label="Reset Fit">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                  <path d="M4 9V5.5C4 4.67 4.67 4 5.5 4H9M15 4H18.5C19.33 4 20 4.67 20 5.5V9M20 15V18.5C20 19.33 19.33 20 18.5 20H15M9 20H5.5C4.67 20 4 19.33 4 18.5V15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+              </button>
+            </div>
+            <button id="btn-new-scan" class="btn-secondary" title="Back to Scan / Upload">
+              ← New
+            </button>
+            <button id="btn-rotate" class="icon-btn standalone" title="Rotate 90°" aria-label="Rotate">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                <path d="M20 11A8 8 0 1 0 17.6 16.7M20 4V11H13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+
+          <div class="tool-right">
+            <select id="sample-select" class="sample-select" aria-label="Sample Form">
+              <option value="sample_clean">Sample: Clean</option>
+              <option value="sample_tilted_shadow">Sample: Tilted &amp; Shadow</option>
+              <option value="sample_noisy_scan">Sample: Noisy Scan</option>
+            </select>
+
+            <select id="domain-select" class="sample-select hidden" aria-label="Character Domain">
+              <option value="alphanumeric">Alphanumeric</option>
+              <option value="digits">Digits (0–9)</option>
+              <option value="alpha">Letters (A–Z)</option>
+            </select>
+
+            <button id="btn-rescan" class="btn-secondary">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
+                <path d="M20 11A8 8 0 1 0 17.6 16.7M20 4V11H13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              Re-scan
+            </button>
+            <button id="btn-upload" class="btn-primary">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
+                <path d="M12 16V4M12 4L7.5 8.5M12 4L16.5 8.5M4 17V18.5C4 19.6 4.9 20.5 6 20.5H18C19.1 20.5 20 19.6 20 18.5V17" stroke="white" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              Upload / Bulk
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Card: Recognition Result -->
+      <section class="surface-card result-card">
+        <div class="result-header">
+          <div>
+            <h2 class="result-title">Recognition Result</h2>
+            <p id="result-subtitle" class="result-subtitle">Extracted text and classified characters</p>
+          </div>
+          <div class="result-actions">
+            <button id="btn-toggle-clean" class="pill-action hidden" title="Toggle CamScanner Clean Scan View">
+              Clean View
+            </button>
+            <button id="btn-download-clean" class="pill-action hidden" title="Download CamScanner Clean White Scan (PNG)">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                <path d="M12 4V15M12 15L7.5 10.5M12 15L16.5 10.5M4 17V18.5C4 19.6 4.9 20.5 6 20.5H18C19.1 20.5 20 19.6 20 18.5V17" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              Clean PNG
+            </button>
+          </div>
+        </div>
+
+        <div id="auto-route-banner" class="route-banner hidden">
+          Handwritten notes detected · Auto-switched to clean line transcription
+        </div>
+
+        <!-- Structured Form Key-Value List -->
+        <div id="structured-fields-card" class="inner-card fields-table"></div>
+
+        <!-- Freeform Text Result (visible in Text Recognition mode) -->
+        <div id="freeform-text-card" class="inner-card freeform-box hidden">
+          <textarea id="freeform-textarea" rows="7" placeholder="Upload an image with separated digits or block letters to extract text..."></textarea>
+        </div>
+
+        <!-- Character-wise Prediction Strip -->
+        <div class="inner-card char-card">
+          <div class="char-card-head">
+            <div class="char-card-title">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
+                <path d="M12 3L3 8L12 13L21 8L12 3Z" stroke="#6B47F5" stroke-width="1.8" stroke-linejoin="round"/>
+                <path d="M3 13L12 18L21 13" stroke="#6B47F5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>Character-wise Prediction</span>
+            </div>
+            <span id="char-count-label" class="char-count">0 characters</span>
+          </div>
+
+          <div class="slide-row">
+            <button class="slide-arrow is-hidden" data-target="field-filter-bar" data-dir="-1" aria-label="Slide fields left">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M15 18L9 12L15 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div id="field-filter-bar" class="field-filter-bar"></div>
+            <button class="slide-arrow is-hidden" data-target="field-filter-bar" data-dir="1" aria-label="Slide fields right">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+
+          <div class="slide-row">
+            <button class="slide-arrow is-hidden" data-target="char-tiles" data-dir="-1" aria-label="Slide characters left">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M15 18L9 12L15 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div id="char-tiles" class="char-tiles"></div>
+            <button class="slide-arrow is-hidden" data-target="char-tiles" data-dir="1" aria-label="Slide characters right">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Export Buttons -->
+        <div class="export-row">
+          <button id="btn-export-json" class="btn-secondary export-btn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
+              <path d="M8 7L3 12L8 17M16 7L21 12L16 17M13.5 5L10.5 19" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Export JSON
+          </button>
+          <button id="btn-export-csv" class="btn-primary export-btn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
+              <path d="M12 4V15M12 15L7.5 10.5M12 15L16.5 10.5M4 17V18.5C4 19.6 4.9 20.5 6 20.5H18C19.1 20.5 20 19.6 20 18.5V17" stroke="white" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Export CSV
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Dataset & Metrics Tab -->
+    <main id="workspace-metrics" class="metrics-grid hidden">
+      <section class="surface-card">
+        <div class="section-head">
+          <div>
+            <h2 class="result-title">Blank Form &amp; Synthetic Scan Tester</h2>
+            <p class="result-subtitle">Download the printable form or generate noisy tilted scans</p>
+          </div>
+          <a href="/api/blank-form" download="student_form_blank.png" class="btn-secondary link-btn">
+            Download Blank Form (PNG)
+          </a>
+        </div>
+
+        <form id="synthetic-form" class="synthetic-form">
+          <div class="form-2col">
+            <label>Name of the Candidate <input name="Name_of_the_Candidate" value="SHOMBHUNATH KARAN" /></label>
+            <label>Registration Number (2023-2024) <input name="Registration_Number" value="23013001548" /></label>
+            <label>Roll Number <input name="Roll_Number" value="23010346688" /></label>
+            <label>Programme <input name="Programme" value="Bachelor of Computer Applications (Honours)" /></label>
+            <label>Semester <input name="Semester" value="7th" /></label>
+            <label>Gender <input name="Gender" value="Male" /></label>
+            <label>Course Code <input name="Course_Code" value="BCA77207 (Pr)" /></label>
+            <label>Course Name <input name="Course_Name" value="Image Processing" /></label>
+          </div>
+          <div class="form-3col">
+            <label>Tilt (°) <input type="number" name="tilt_deg" step="0.5" min="-8" max="8" value="3.0" /></label>
+            <label>Shadow <input type="number" name="shadow_strength" step="0.05" min="0" max="0.55" value="0.30" /></label>
+            <label>Noise <input type="number" name="noise_sigma" step="1" min="0" max="20" value="8" /></label>
+          </div>
+          <button type="submit" class="btn-primary full-width">Generate &amp; Open in Document Scan</button>
+        </form>
+      </section>
+
+      <section class="surface-card">
+        <div class="section-head">
+          <div>
+            <h2 class="result-title">Colab Dataset &amp; Model Evaluation</h2>
+            <p class="result-subtitle">Test metrics and training curves generated on Colab T4 GPU</p>
+          </div>
+        </div>
+        <div id="metrics-summary" class="metrics-summary"></div>
+        <div id="reports-gallery" class="reports-gallery"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Settings Modal -->
+  <div id="settings-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h3 id="settings-title" class="result-title">Scanner &amp; Pipeline Settings</h3>
+          <p class="result-subtitle">Adjust noise removal, binarization, and segmentation controls</p>
+        </div>
+        <button id="btn-close-settings" class="icon-btn standalone" aria-label="Close Settings">✕</button>
+      </div>
+
+      <div id="model-status-row" class="model-status-row"></div>
+
+      <div class="settings-grid">
+        <label class="setting-field">
+          Noise Removal Filter
+          <select id="set-denoise-method">
+            <option value="bilateral" selected>Bilateral (Edge-preserving)</option>
+            <option value="median">Median (Salt &amp; Pepper)</option>
+            <option value="nlm">Non-Local Means</option>
+            <option value="gaussian">Gaussian Blur</option>
+            <option value="none">None</option>
+          </select>
+        </label>
+        <label class="setting-field">
+          Binarization Method
+          <select id="set-binarize-method">
+            <option value="adaptive" selected>Adaptive Gaussian</option>
+            <option value="sauvola">Sauvola Local</option>
+            <option value="otsu">Otsu Global</option>
+          </select>
+        </label>
+        <label class="setting-field">
+          Denoise Strength (<span id="lbl-denoise">5</span>)
+          <input id="set-denoise-strength" type="range" min="1" max="11" step="2" value="5" />
+        </label>
+        <label class="setting-field">
+          Threshold Window (<span id="lbl-block">25</span>)
+          <input id="set-block-size" type="range" min="11" max="61" step="2" value="25" />
+        </label>
+        <label class="setting-field">
+          Threshold Offset C (<span id="lbl-c">12</span>)
+          <input id="set-adaptive-c" type="range" min="2" max="25" step="1" value="12" />
+        </label>
+        <label class="setting-field">
+          Segmented Box Style
+          <select id="set-overlay-style">
+            <option value="purple" selected>Clean Purple Boxes</option>
+            <option value="confidence">Confidence Boxes + Labels</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="toggles-grid">
+        <label class="toggle-item"><input id="set-shadows" type="checkbox" checked /> Shadow Normalization</label>
+        <label class="toggle-item"><input id="set-deskew" type="checkbox" checked /> Auto-Deskew Scan</label>
+        <label class="toggle-item"><input id="set-morph" type="checkbox" checked /> Speck Cleanup</label>
+        <label class="toggle-item"><input id="set-ruled" type="checkbox" checked /> Remove Ruled Lines</label>
+        <label class="toggle-item"><input id="set-split" type="checkbox" checked /> Split Touching Chars</label>
+        <label class="toggle-item"><input id="set-merge" type="checkbox" checked /> Merge Broken Marks (i/j)</label>
+        <label class="toggle-item"><input id="set-digit" type="checkbox" checked /> DigitCNN for Numbers</label>
+        <label class="toggle-item"><input id="set-upper" type="checkbox" /> Force Uppercase Text</label>
+        <label class="toggle-item"><input id="set-autocrop" type="checkbox" checked /> Auto-Crop Paper &amp; Clean Notes</label>
+        <label class="toggle-item"><input id="set-cursive" type="checkbox" checked /> Cursive OCR (IAM TrOCR)</label>
+      </div>
+
+      <div class="modal-foot">
+        <button id="btn-reload-models" class="btn-secondary">Reload Checkpoints</button>
+        <button id="btn-apply-settings" class="btn-primary">Apply &amp; Re-scan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Camera Capture Modal -->
+  <div id="camera-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="camera-title">
+    <div class="modal-card camera-card">
+      <div class="modal-head">
+        <div>
+          <h3 id="camera-title" class="result-title">Camera Document Scan</h3>
+          <p class="result-subtitle">Align your handwritten sheet or form inside the frame and capture</p>
+        </div>
+        <button id="btn-close-camera" class="icon-btn standalone" aria-label="Close Camera">✕</button>
+      </div>
+      <div class="camera-stage">
+        <video id="camera-video" autoplay playsinline></video>
+        <p id="camera-error" class="empty-sub hidden"></p>
+      </div>
+      <div class="modal-foot">
+        <button id="btn-camera-fallback-sample" class="btn-secondary">Scan Sample Instead</button>
+        <button id="btn-cancel-camera" class="btn-secondary">Cancel</button>
+        <button id="btn-capture-camera" class="btn-primary">Capture &amp; Scan</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/assets/app.js"></script>
+</body>
+</html>
