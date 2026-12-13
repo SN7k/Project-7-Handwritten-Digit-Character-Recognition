@@ -1,0 +1,135 @@
+{
+  "template_name": "Candidate Registration Form",
+  "version": "2.0",
+  "canvas_width": 1200,
+  "canvas_height": 1500,
+  "fiducials": {
+    "enabled": true,
+    "marker_size": 46,
+    "margin": 42,
+    "centers": {
+      "top_left": [
+        65,
+        65
+      ],
+      "top_right": [
+        1135,
+        65
+      ],
+      "bottom_right": [
+        1135,
+        1435
+      ],
+      "bottom_left": [
+        65,
+        1435
+      ]
+    }
+  },
+  "fields": [
+    {
+      "name": "Name_of_the_Candidate",
+      "label": "NAME OF THE CANDIDATE",
+      "field_type": "alpha",
+      "box": [
+        110,
+        260,
+        1090,
+        385
+      ],
+      "hint": "Block letters (e.g. SHOMBHUNATH KARAN)",
+      "inset": 12
+    },
+    {
+      "name": "Registration_Number",
+      "label": "REGISTRATION NUMBER (2023-2024)",
+      "field_type": "digits",
+      "box": [
+        110,
+        460,
+        580,
+        585
+      ],
+      "hint": "Digits only (e.g. 23013001548)",
+      "inset": 12
+    },
+    {
+      "name": "Roll_Number",
+      "label": "ROLL NUMBER",
+      "field_type": "digits",
+      "box": [
+        620,
+        460,
+        1090,
+        585
+      ],
+      "hint": "Digits only (e.g. 23010346688)",
+      "inset": 12
+    },
+    {
+      "name": "Programme",
+      "label": "PROGRAMME",
+      "field_type": "alpha",
+      "box": [
+        110,
+        660,
+        1090,
+        795
+      ],
+      "hint": "e.g. BACHELOR OF COMPUTER APPLICATIONS HONOURS",
+      "inset": 12
+    },
+    {
+      "name": "Semester",
+      "label": "SEMESTER",
+      "field_type": "alphanumeric",
+      "box": [
+        110,
+        870,
+        580,
+        995
+      ],
+      "hint": "e.g. 7th",
+      "inset": 12
+    },
+    {
+      "name": "Gender",
+      "label": "GENDER",
+      "field_type": "alpha",
+      "box": [
+        620,
+        870,
+        1090,
+        995
+      ],
+      "hint": "e.g. MALE",
+      "inset": 12
+    },
+    {
+      "name": "Course_Code",
+      "label": "COURSE CODE",
+      "field_type": "alphanumeric",
+      "box": [
+        110,
+        1070,
+        580,
+        1195
+      ],
+      "hint": "e.g. BCA77207 PR",
+      "inset": 12
+    },
+    {
+      "name": "Course_Name",
+      "label": "COURSE NAME",
+      "field_type": "alpha",
+      "box": [
+        620,
+        1070,
+        1090,
+        1195
+      ],
+      "hint": "e.g. IMAGE PROCESSING",
+      "inset": 12
+    }
+  ]
+}

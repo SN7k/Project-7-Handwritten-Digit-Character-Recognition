@@ -41,6 +41,8 @@
     domainSelect: document.getElementById("domain-select"),
     structuredCard: document.getElementById("structured-fields-card"),
     freeformCard: document.getElementById("freeform-text-card"),
+    mobileHeaderTitle: document.getElementById("mobile-header-title"),
+    btnMobileNew: document.getElementById("btn-mobile-new"),
     freeformTextarea: document.getElementById("freeform-textarea"),
     fieldFilterBar: document.getElementById("field-filter-bar"),
     charTiles: document.getElementById("char-tiles"),
@@ -328,6 +330,7 @@
       els.workspaceScan.classList.add("hidden");
       els.batchBar.classList.add("hidden");
       els.launchGate.classList.remove("hidden");
+      if (els.btnMobileNew) els.btnMobileNew.classList.add("hidden");
       els.gateSampleChips.forEach((chip) => {
         chip.classList.toggle("hidden", isText && chip.dataset.sample !== "sample_clean");
         const nameEl = chip.querySelector(".orb-name");
@@ -354,6 +357,7 @@
     if (wasHidden) {
       triggerTabReveal(els.workspaceScan);
     }
+    if (els.btnMobileNew) els.btnMobileNew.classList.remove("hidden");
 
     const res = item.result;
     const isFreeformResult = res ? res.mode === "freeform" : isText;
@@ -630,8 +634,15 @@
     state.tab = nextTab;
     els.navPills.forEach((p) => p.classList.toggle("active", p.dataset.tab === nextTab));
     const activeNav = document.querySelector(".nav-pill.active");
+    if (els.mobileHeaderTitle && activeNav) {
+      els.mobileHeaderTitle.textContent = activeNav.textContent.trim();
+    }
+    if (nextTab === "metrics" && els.btnMobileNew) {
+      els.btnMobileNew.classList.add("hidden");
+    }
     moveGlider(els.mainNav, activeNav, els.navGlider, true);
     renderActiveWorkspace();
+    window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   // Navigation & Stage Pills
@@ -717,6 +728,16 @@
     els.fileInput.value = "";
     renderActiveWorkspace();
   });
+
+  if (els.btnMobileNew) {
+    els.btnMobileNew.addEventListener("click", () => {
+      const bucket = currentBucket();
+      bucket.items = [];
+      bucket.activeIdx = 0;
+      els.fileInput.value = "";
+      renderActiveWorkspace();
+    });
+  }
 
   // Batch Prev / Next
   document.getElementById("btn-batch-prev").addEventListener("click", () => {
@@ -939,6 +960,12 @@
     syncGliders(false);
     syncAllSlideArrows();
   });
+  window.addEventListener("orientationchange", () => {
+    window.setTimeout(() => {
+      syncGliders(false);
+      syncAllSlideArrows();
+    }, 120);
+  });
   if (document.fonts && document.fonts.ready) {
     document.fonts.ready.then(() => {
       syncGliders(false);
@@ -1070,6 +1097,30 @@
     });
 
     btn.addEventListener("mouseleave", stopHold);
+
+    // Touch tap / press-and-hold support for mobile devices
+    btn.addEventListener("touchstart", (e) => {
+      e.preventDefault();
+      const strip = document.getElementById(btn.dataset.target);
+      const dir = Number(btn.dataset.dir);
+      heldLong = false;
+      holdTimer = window.setTimeout(() => {
+        heldLong = true;
+        stepHold(strip, dir);
+      }, 180);
+    }, { passive: false });
+
+    btn.addEventListener("touchend", () => {
+      const strip = document.getElementById(btn.dataset.target);
+      const dir = Number(btn.dataset.dir);
+      stopHold();
+      if (!heldLong && strip) {
+        strip.scrollBy({ left: dir * 180, behavior: "smooth" });
+        window.setTimeout(() => syncArrowsFor(strip.id), 240);
+      }
+    });
+
+    btn.addEventListener("touchcancel", stopHold);
   });
 
   // Initialize cleanly at the Scan / Upload gate

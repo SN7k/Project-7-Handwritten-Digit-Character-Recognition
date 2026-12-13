@@ -1,0 +1,133 @@
+{
+  "template_name": "Brainware University Exam Cover Sheet",
+  "version": "1.0",
+  "canvas_width": 1248,
+  "canvas_height": 1248,
+  "alignment": "border",
+  "border_box": [
+    82,
+    26,
+    1166,
+    1217
+  ],
+  "prefer_colored_ink": true,
+  "fields": [
+    {
+      "name": "Name",
+      "label": "NAME",
+      "field_type": "alpha",
+      "ocr_tier": "char",
+      "box": [
+        625,
+        1024,
+        1158,
+        1105
+      ],
+      "inset": 0
+    },
+    {
+      "name": "Registration_Number",
+      "label": "REGISTRATION NUMBER",
+      "field_type": "alphanumeric",
+      "ocr_tier": "cursive",
+      "box": [
+        625,
+        864,
+        1158,
+        940
+      ],
+      "inset": 0
+    },
+    {
+      "name": "Roll_Number",
+      "label": "ROLL NUMBER",
+      "field_type": "digits",
+      "ocr_tier": "digits",
+      "box": [
+        628,
+        722,
+        1152,
+        778
+      ],
+      "inset": 0
+    },
+    {
+      "name": "Programme",
+      "label": "PROGRAMME",
+      "field_type": "alpha",
+      "ocr_tier": "cursive",
+      "box": [
+        195,
+        282,
+        615,
+        392
+      ],
+      "inset": 0
+    },
+    {
+      "name": "Semester",
+      "label": "SEMESTER",
+      "field_type": "alphanumeric",
+      "ocr_tier": "cursive",
+      "box": [
+        835,
+        270,
+        1140,
+        340
+      ],
+      "inset": 0
+    },
+    {
+      "name": "Gender",
+      "label": "GENDER",
+      "field_type": "alpha",
+      "ocr_tier": "cursive",
+      "box": [
+        835,
+        368,
+        1140,
+        440
+      ],
+      "inset": 0
+    },
+    {
+      "name": "Date",
+      "label": "DATE",
+      "field_type": "digits",
+      "ocr_tier": "cursive",
+      "box": [
+        835,
+        474,
+        1140,
+        542
+      ],
+      "inset": 0
+    },
+    {
+      "name": "Course_Code",
+      "label": "COURSE CODE",
+      "field_type": "alphanumeric",
+      "ocr_tier": "cursive",
+      "box": [
+        195,
+        534,
+        615,
+        602
+      ],
+      "inset": 0
+    },
+    {
+      "name": "Course_Name",
+      "label": "COURSE NAME",
+      "field_type": "alpha",
+      "ocr_tier": "cursive",
+      "box": [
+        195,
+        426,
+        615,
+        496
+      ],
+      "inset": 0
+    }
+  ]
+}
